@@ -1,0 +1,56 @@
+﻿@page
+@model si_project.Pages.Assignments.IndexModel
+@{
+    ViewData["Title"] = "Assignments";
+}
+
+<div class="pt-4 pb-2">
+    <h1>Assignments</h1>
+</div>
+
+<!-- Search Form -->
+<form method="get" class="mb-3">
+    <div class="input-group">
+        <input type="text" asp-for="SearchString" class="form-control" placeholder="Search by project name..." />
+        <button type="submit" class="btn btn-outline-secondary">Search</button>
+        <a asp-page="Index" class="btn btn-outline-secondary ms-2">Clear</a>
+    </div>
+</form>
+
+<p>
+    <a asp-page="Create" class="btn btn-custom-prim">Create New Assignment</a>
+    <a asp-page-handler="ExportCsv" class="btn btn-custom-prim ms-2">Export to CSV</a>
+</p>
+
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Employee</th>
+            <th>Project</th>
+            <th>Work Package</th>
+            <th>Month</th>
+            <th>Hours</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var a in Model.Assignments)
+        {
+            <tr>
+                <td>@a.EmployeeFullName</td>
+                <td>@a.Project?.Name</td>
+                <td>@a.WorkPackage?.Name</td>
+                <td>@a.Month</td>
+                <td>@a.AssignedHours</td>
+                <td>@a.Status</td>
+                <td class="text-end">
+                    <a asp-page="Edit" asp-route-id="@a.AssignmentId" class="btn btn-sm btn-custom">Edit</a>
+                    <a asp-page="Details" asp-route-id="@a.AssignmentId" class="btn btn-sm btn-custom">Details</a>
+                    <a asp-page="Delete" asp-route-id="@a.AssignmentId" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

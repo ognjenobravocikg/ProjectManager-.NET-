@@ -1,0 +1,33 @@
+﻿@page "{id:int}"
+@model si_project.Pages.ProjectTasks.EditModel
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    ViewData["Title"] = "Edit Task";
+}
+
+<h1>Edit Task</h1>
+
+<form method="post">
+    <input type="hidden" asp-for="ProjectTask.ProjectTaskId" />
+    <div class="form-group">
+        <label asp-for="ProjectTask.Name"></label>
+        <input asp-for="ProjectTask.Name" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="ProjectTask.Description"></label>
+        <textarea asp-for="ProjectTask.Description" class="form-control"></textarea>
+    </div>
+    <div class="form-group">
+        <label asp-for="ProjectTask.PlannedHours"></label>
+        <input asp-for="ProjectTask.PlannedHours" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="ProjectTask.WorkPackageId">Work Package</label>
+        <select asp-for="ProjectTask.WorkPackageId" asp-items="Model.WorkPackageList" class="form-control"></select>
+    </div>
+
+    <div class="pt-2">
+        <button type="submit" class="btn btn-custom">Save</button>
+        <a asp-page="Index" class="btn btn-custom">Cancel</a>
+    </div>
+</form>

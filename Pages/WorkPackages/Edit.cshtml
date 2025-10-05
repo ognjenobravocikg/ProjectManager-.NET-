@@ -1,0 +1,33 @@
+﻿@page "{id:int}"
+@model si_project.Pages.WorkPackages.EditModel
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    ViewData["Title"] = "Edit Work Package";
+}
+
+<h1>Edit Work Package</h1>
+
+<form method="post">
+    <input type="hidden" asp-for="WorkPackage.WorkPackageId" />
+    <div class="form-group">
+        <label asp-for="WorkPackage.Name"></label>
+        <input asp-for="WorkPackage.Name" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="WorkPackage.Description"></label>
+        <textarea asp-for="WorkPackage.Description" class="form-control"></textarea>
+    </div>
+    <div class="form-group">
+        <label asp-for="WorkPackage.PlannedDays"></label>
+        <input asp-for="WorkPackage.PlannedDays" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="WorkPackage.ProjectId">Project</label>
+        <select asp-for="WorkPackage.ProjectId" asp-items="Model.ProjectList" class="form-control"></select>
+    </div>
+
+    <div class="pt-2">
+        <button type="submit" class="btn btn-custom">Save</button>
+        <a asp-page="Index" class="btn btn-custom">Cancel</a>
+    </div>
+</form>

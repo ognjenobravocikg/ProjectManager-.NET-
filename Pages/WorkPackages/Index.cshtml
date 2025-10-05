@@ -1,0 +1,39 @@
+﻿@page
+@model si_project.Pages.WorkPackages.IndexModel
+@{
+    ViewData["Title"] = "Work Packages";
+}
+
+<div class="pt-4 pb-2">
+    <h1>Work Packages</h1>
+</div>
+
+<p>
+    <a class="btn btn-custom-prim" asp-page="Create">Create New Work Package</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Project</th>
+            <th>Planned Days</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var wp in Model.WorkPackages)
+        {
+            <tr>
+                <td>@wp.Name</td>
+                <td>@wp.Project?.Name</td>
+                <td>@wp.PlannedDays</td>
+                <td class="text-end">
+                    <a asp-page="Details" asp-route-id="@wp.WorkPackageId" class="btn btn-sm btn-custom">Details</a>
+                    <a asp-page="Edit" asp-route-id="@wp.WorkPackageId" class="btn btn-sm btn-custom">Edit</a>
+                    <a asp-page="Delete" asp-route-id="@wp.WorkPackageId" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

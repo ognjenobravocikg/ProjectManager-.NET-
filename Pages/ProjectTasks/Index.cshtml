@@ -1,0 +1,30 @@
+﻿@page
+@model si_project.Pages.ProjectTasks.IndexModel
+@{
+    ViewData["Title"] = "Tasks";
+}
+
+<div class="pt-4 pb-2">
+    <h1>Tasks</h1>
+</div>
+
+<p><a class="btn btn-custom-prim" asp-page="Create">Create Task</a></p>
+
+<table class="table">
+    <thead><tr><th>Name</th><th>WorkPackage</th><th>Planned Hours</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var t in Model.ProjectTasks)
+        {
+            <tr>
+                <td>@t.Name</td>
+                <td>@t.WorkPackage?.Name</td>
+                <td>@t.PlannedHours</td>
+                <td class="text-end">
+                    <a asp-page="Details" asp-route-id="@t.ProjectTaskId" class="btn btn-sm btn-custom">Details</a>
+                    <a asp-page="Edit" asp-route-id="@t.ProjectTaskId" class="btn btn-sm btn-custom">Edit</a>
+                    <a asp-page="Delete" asp-route-id="@t.ProjectTaskId" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

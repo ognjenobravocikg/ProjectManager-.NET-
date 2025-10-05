@@ -1,0 +1,52 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="container my-5">
+    <!-- Hero Section -->
+    <div class="p-5 mb-5 bg-gradient rounded-3 shadow-lg text-center hero-section">
+        <h1 class="display-4 fw-bold">Welcome to FiniProject</h1>
+        <p class="col-md-8 mx-auto fs-5">
+            Manage your employees, assignments, projects, work packages, and tasks all in one place. Start exploring the sections below.
+        </p>
+        <a class="btn btn-purple-outline mt-3" asp-page="/Projects/Index">View Projects</a>
+    </div>
+
+    <!-- Quick Access Cards -->
+    <div class="row text-center">
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-lg h-100 card-hover">
+                <div class="card-body">
+                    <i class="bi bi-people-fill fs-2 text-purple mb-2"></i>
+                    <h5 class="card-title text-purple">Employees</h5>
+                    <p class="card-text text-muted">View and manage your employees.</p>
+                    <a href="/Employees/Index" class="btn btn-purple-outline">Go</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-lg h-100 card-hover">
+                <div class="card-body">
+                    <i class="bi bi-folder-fill fs-2 text-purple mb-2"></i>
+                    <h5 class="card-title text-purple">Projects</h5>
+                    <p class="card-text text-muted">Track ongoing projects and work packages.</p>
+                    <a href="/Projects/Index" class="btn btn-purple-outline">Go</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-lg h-100 card-hover">
+                <div class="card-body">
+                    <i class="bi bi-list-task fs-2 text-purple mb-2"></i>
+                    <h5 class="card-title text-purple">Tasks</h5>
+                    <p class="card-text text-muted">Manage all your tasks efficiently.</p>
+                    <a href="/ProjectTasks/Index" class="btn btn-purple-outline">Go</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

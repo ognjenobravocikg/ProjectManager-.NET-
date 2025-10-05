@@ -1,0 +1,33 @@
+﻿@page
+@model si_project.Pages.Employees.EditModel
+@{
+    ViewData["Title"] = "Edit Employee";
+}
+
+<h1>Edit Employee</h1>
+
+<form method="post">
+    <input type="hidden" asp-for="Employee.EmployeeId" />
+
+    <div class="form-group">
+        <label asp-for="Employee.FirstName"></label>
+        <input asp-for="Employee.FirstName" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Employee.LastName"></label>
+        <input asp-for="Employee.LastName" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Employee.Email"></label>
+        <input asp-for="Employee.Email" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Employee.Position"></label>
+        <input asp-for="Employee.Position" class="form-control" />
+    </div>
+
+    <div class="pt-2">
+        <button type="submit" class="btn btn-custom">Save</button>
+        <a asp-page="Index" class="btn btn-custom">Cancel</a>
+    </div>
+</form>

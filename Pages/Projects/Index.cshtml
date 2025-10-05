@@ -1,0 +1,40 @@
+﻿@page
+@model si_project.Pages.Projects.IndexModel
+@{
+    ViewData["Title"] = "Projects";
+}
+<div class="pt-4 pb-2">
+    <h1>Projects</h1>
+</div>
+
+<p>
+    <a class="btn btn-custom-prim" asp-page="Create">Create New Project</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Planned Days</th>
+            <th>StartDate</th>
+            <th>EndDate</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Projects)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.PlannedDays</td>
+                <td>@item.StartDate.ToShortDateString()</td>
+                <td>@item.EndDate.ToShortDateString()</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-custom" asp-page="Details" asp-route-id="@item.ProjectId">Details</a>
+                    <a class="btn btn-sm btn-custom" asp-page="Edit" asp-route-id="@item.ProjectId">Edit</a>
+                    <a class="btn btn-sm btn-danger" asp-page="Delete" asp-route-id="@item.ProjectId">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

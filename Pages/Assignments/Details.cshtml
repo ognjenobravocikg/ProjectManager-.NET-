@@ -1,0 +1,29 @@
+﻿@page "{id:int}"
+@model si_project.Pages.Assignments.DetailsModel
+@{
+    ViewData["Title"] = "Assignment Details";
+}
+
+<h1>Assignment Details</h1>
+
+<dl class="row">
+    <dt class="col-sm-2">Employee</dt>
+    <dd class="col-sm-10">@Model.Assignment.EmployeeFullName</dd>
+
+    <dt class="col-sm-2">Project</dt>
+    <dd class="col-sm-10">@Model.Assignment.Project?.Name</dd>
+
+    <dt class="col-sm-2">Work Package</dt>
+    <dd class="col-sm-10">@Model.Assignment.WorkPackage?.Name</dd>
+
+    <dt class="col-sm-2">Month</dt>
+    <dd class="col-sm-10">@Model.Assignment.Month</dd>
+
+    <dt class="col-sm-2">Hours</dt>
+    <dd class="col-sm-10">@Model.Assignment.AssignedHours</dd>
+
+    <dt class="col-sm-2">Status</dt>
+    <dd class="col-sm-10">@Model.Assignment.Status</dd>
+</dl>
+
+<a asp-page="Index" class="btn btn-secondary">Back to List</a>

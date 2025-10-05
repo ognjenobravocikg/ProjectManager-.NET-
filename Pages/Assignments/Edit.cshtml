@@ -1,0 +1,88 @@
+﻿@page "{id:int}"
+@model si_project.Pages.Assignments.EditModel
+@{
+    ViewData["Title"] = "Edit Assignment";
+}
+
+<div  class="pt-4 pb-2">
+    <h1>Edit Assignment</h1>
+</div>
+
+<form method="post">
+    <!-- Hidden ID so OnPostAsync can find the record -->
+    <input type="hidden" asp-for="Assignment.AssignmentId" />
+
+    <div class="form-group">
+        <label asp-for="Assignment.EmployeeId"></label>
+        <select asp-for="Assignment.EmployeeId" asp-items="Model.EmployeeList" class="form-control"></select>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Assignment.ProjectId"></label>
+        <select asp-for="Assignment.ProjectId" asp-items="Model.ProjectList" class="form-control"></select>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Assignment.WorkPackageId"></label>
+        <select asp-for="Assignment.WorkPackageId" asp-items="Model.WorkPackageList" class="form-control"></select>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Assignment.AssignedHours"></label>
+        <input asp-for="Assignment.AssignedHours" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Assignment.Month"></label>
+        <input asp-for="Assignment.Month" class="form-control" placeholder="YYYY-MM" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Assignment.Status"></label>
+        <select asp-for="Assignment.Status" class="form-control">
+            <option>Planned</option>
+            <option>InProgress</option>
+            <option>Done</option>
+        </select>
+    </div>
+
+    <div class="pt-2">
+        <button type="submit" class="btn btn-custom">Save</button>
+        <a asp-page="Index" class="btn btn-custom">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        $(document).ready(function () {
+            $('#Assignment_ProjectId').change(function () {
+                var projectId = $(this).val();
+                var wpDropdown = $('#Assignment_WorkPackageId');
+                wpDropdown.empty();
+
+                if (!projectId) {
+                    wpDropdown.append($('<option>').text('-- None --').attr('value', ''));
+                    return;
+                }
+
+                var url = '@Url.Page("Create", "WorkPackages")';
+
+                $.getJSON(url, { projectId: projectId }, function (data) {
+                    wpDropdown.append($('<option>').text('-- Select --').attr('value', ''));
+                    if (data && data.length > 0) {
+                        $.each(data, function (i, wp) {
+                            wpDropdown.append($('<option>').val(wp.id).text(wp.text));
+                        });
+                    } else {
+                        wpDropdown.append($('<option>').text('-- No work packages --').attr('value', ''));
+                    }
+                }).fail(function (xhr, status, error) {
+                    console.error('Error loading work packages:', error);
+                    wpDropdown.append($('<option>').text('-- Load failed --').attr('value', ''));
+                });
+            });
+        });
+    </script>
+}

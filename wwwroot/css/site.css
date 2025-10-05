@@ -1,0 +1,133 @@
+html {
+  font-size: 14px;
+}
+
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+}
+
+.card-title {
+    color: #0d6efd;
+}
+
+.card-text {
+    color: #6c757d;
+}
+
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+.btn-custom {
+    background-color: #d4cfff;
+    color: #fff;
+    border: 1px solid #d4cfff;
+    padding: 0.15rem 0.75rem;
+    font-size: 1rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+    .btn-custom:hover {
+        background-color: #8f83ff;
+        color: #fff;
+    }
+
+.btn-custom-prim {
+    background-color: #4a37ff;
+    color: #fff;
+    border: 1px solid #4a37ff;
+    padding: 0.15rem 0.75rem;
+    font-size: 1rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+    .btn-custom-prim:hover {
+        background-color: #1c04ff;
+        color: #fff;
+    }
+
+/* Home Page Stuff */
+/* Hero section with gradient */
+.hero-section {
+    background: linear-gradient(135deg, #4a37ff, #9b8eff);
+    border-radius: 1rem;
+    padding: 4rem 2rem;
+}
+
+/* Hero button */
+.btn-hero {
+    background-color: #fff;
+    color: #4a37ff;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    transition: all 0.3s ease;
+}
+
+    .btn-hero:hover {
+        background-color: #f0f0ff;
+        color: #3a26cc;
+        transform: translateY(-2px);
+    }
+
+/* Card hover effect */
+.card-hover:hover {
+    transform: translateY(-5px);
+    transition: transform 0.3s ease;
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.2);
+}
+
+/* Card title color */
+.text-purple {
+    color: #4a37ff;
+}
+
+/* Card button */
+.btn-purple-outline {
+    border: 2px solid #4a37ff;
+    color: #4a37ff;
+    font-weight: 500;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1rem;
+}
+
+    .btn-purple-outline:hover {
+        background-color: #4a37ff;
+        color: #fff;
+        transform: translateY(-2px);
+    }

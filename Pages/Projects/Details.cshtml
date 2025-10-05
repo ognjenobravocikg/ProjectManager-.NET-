@@ -1,0 +1,82 @@
+﻿@page "{id:int}"
+@model si_project.Pages.Projects.DetailsModel
+@{
+    ViewData["Title"] = "Project Details";
+}
+
+<div class="pt-4 pb-2">
+    <h1>@Model.Project.Name</h1>
+</div>
+
+<div class="mb-4">
+    <dl class="row">
+        <dt class="col-sm-2">Description</dt>
+        <dd class="col-sm-10">@Model.Project.Description</dd>
+
+        <dt class="col-sm-2">Planned Days</dt>
+        <dd class="col-sm-10">@Model.Project.PlannedDays</dd>
+
+        <dt class="col-sm-2">Start Date</dt>
+        <dd class="col-sm-10">@Model.Project.StartDate.ToShortDateString()</dd>
+
+        <dt class="col-sm-2">End Date</dt>
+        <dd class="col-sm-10">@Model.Project.EndDate.ToShortDateString()</dd>
+    </dl>
+</div>
+
+<h3>Work Packages</h3>
+
+@if (Model.Project.WorkPackages.Any())
+{
+    <div class="accordion" id="workPackagesAccordion">
+        @foreach (var wp in Model.Project.WorkPackages)
+        {
+            <div class="accordion-item mb-2">
+                <h2 class="accordion-header" id="heading-@wp.WorkPackageId">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-@wp.WorkPackageId" aria-expanded="false" aria-controls="collapse-@wp.WorkPackageId">
+                        @wp.Name
+                    </button>
+                </h2>
+                <div id="collapse-@wp.WorkPackageId" class="accordion-collapse collapse" aria-labelledby="heading-@wp.WorkPackageId" data-bs-parent="#workPackagesAccordion">
+                    <div class="accordion-body">
+                        <p><strong>Description:</strong> @wp.Description</p>
+                        <p><strong>Planned Days:</strong> @wp.PlannedDays</p>
+
+                        <h5 class="mt-3">Tasks</h5>
+                        @if (wp.Tasks.Any())
+                        {
+                            <ul class="list-group">
+                                @foreach (var task in wp.Tasks)
+                                {
+                                    <li class="list-group-item">
+                                        <strong>@task.Name</strong><br />
+                                        @if (!string.IsNullOrEmpty(task.Description))
+                                        {
+                                            <span>@task.Description</span>
+                        
+                                            <br />
+                                        }
+                                        <small class="text-muted">Planned Hours: @task.PlannedHours</small>
+                                    </li>
+                                }
+                            </ul>
+                        }
+                        else
+                        {
+                            <p class="text-muted">No tasks in this work package.</p>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <p class="text-muted">This project has no work packages yet.</p>
+}
+
+<p class="mt-4">
+    <a asp-page="Edit" asp-route-id="@Model.Project.ProjectId" class="btn btn-custom">Edit</a>
+    <a asp-page="Index" class="btn btn-custom-prim">Back to list</a>
+</p>

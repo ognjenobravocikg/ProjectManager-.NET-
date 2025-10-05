@@ -1,0 +1,27 @@
+﻿@page "{id:int}"
+@model si_project.Pages.WorkPackages.DetailsModel
+@{
+    ViewData["Title"] = "Work Package Details";
+}
+
+<h1>@Model.WorkPackage.Name</h1>
+
+<p><strong>Project:</strong> @Model.WorkPackage.Project?.Name</p>
+<p><strong>Planned days:</strong> @Model.WorkPackage.PlannedDays</p>
+<p><strong>Description:</strong> @Model.WorkPackage.Description</p>
+
+<h3>Tasks</h3>
+<table class="table">
+    <thead><tr><th>Name</th><th>Planned Hours</th></tr></thead>
+    <tbody>
+        @foreach (var t in Model.WorkPackage.Tasks)
+        {
+            <tr><td>@t.Name</td><td>@t.PlannedHours</td></tr>
+        }
+    </tbody>
+</table>
+
+<p>
+    <a asp-page="Edit" asp-route-id="@Model.WorkPackage.WorkPackageId" class="btn btn-secondary">Edit</a>
+    <a asp-page="/WorkPackages/Index" class="btn btn-primary">Back</a>
+</p>
