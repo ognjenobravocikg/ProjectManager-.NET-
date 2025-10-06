@@ -29,11 +29,6 @@ namespace si_project_new.Migrations
                     b.Property<int>("EmployeeId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("Month")
-                        .IsRequired()
-                        .HasMaxLength(7)
-                        .HasColumnType("TEXT");
-
                     b.Property<int?>("ProjectActivityId")
                         .HasColumnType("INTEGER");
 

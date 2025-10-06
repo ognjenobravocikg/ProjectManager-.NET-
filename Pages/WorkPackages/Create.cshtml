@@ -6,7 +6,7 @@
 
 <h1>Create Work Package</h1>
 
-<form method="post">
+<form method="post" id="workPackageForm">
     <div class="form-group">
         <label asp-for="WorkPackage.Name"></label>
         <input asp-for="WorkPackage.Name" class="form-control" />
@@ -19,28 +19,87 @@
         <span asp-validation-for="WorkPackage.Description" class="text-danger"></span>
     </div>
 
-    <div class="form-group">
+    <div class="form-group position-relative">
         <label asp-for="WorkPackage.PlannedDays"></label>
-        <input asp-for="WorkPackage.PlannedDays" class="form-control" />
+        <input asp-for="WorkPackage.PlannedDays" class="form-control" id="plannedDaysInput" />
         <span asp-validation-for="WorkPackage.PlannedDays" class="text-danger"></span>
+
+        <!-- Sleek inline popup -->
+        <div id="daysWarning" class="alert alert-warning mt-1" style="display:none; font-size: 0.9em;">
+            ⚠️ This work package exceeds the selected project's planned days.
+        </div>
     </div>
 
     <div class="form-group">
         <label asp-for="WorkPackage.ProjectId">Project</label>
-        <select asp-for="WorkPackage.ProjectId" asp-items="Model.ProjectList" class="form-control">
+        <select asp-for="WorkPackage.ProjectId" class="form-control" id="projectSelect">
             <option value="">-- Select Project --</option>
+            @foreach (var project in Model.ProjectData)
+            {
+                <option value="@project.ProjectId" data-planned-days="@project.PlannedDays">
+                    @project.Name
+                </option>
+            }
         </select>
         <span asp-validation-for="WorkPackage.ProjectId" class="text-danger"></span>
     </div>
 
     <div class="pt-2">
-        <button type="submit" class="btn btn-custom">Save</button>
+        <button type="submit" class="btn btn-custom" id="saveBtn">Save</button>
         <a asp-page="Index" class="btn btn-custom">Cancel</a>
     </div>
 </form>
 
 @section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-    }
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+    <script>
+        const form = document.getElementById("workPackageForm");
+        const plannedDaysInput = document.getElementById("plannedDaysInput");
+        const projectSelect = document.getElementById("projectSelect");
+        const daysWarning = document.getElementById("daysWarning");
+        const confirmBtn = document.getElementById("confirmBtn");
+        const cancelBtn = document.getElementById("cancelBtn");
+        const saveBtn = document.getElementById("saveBtn");
+
+        let allowSubmit = false;
+
+        function checkPlannedDays() {
+            const plannedDays = parseInt(plannedDaysInput.value);
+            const selectedOption = projectSelect.options[projectSelect.selectedIndex];
+            const projectPlannedDays = parseInt(selectedOption?.getAttribute("data-planned-days"));
+
+            if (!isNaN(plannedDays) && !isNaN(projectPlannedDays) && plannedDays > projectPlannedDays) {
+                daysWarning.style.display = "block";
+                return false;
+            } else {
+                daysWarning.style.display = "none";
+                return true;
+            }
+        }
+
+        // Check on input change
+        plannedDaysInput.addEventListener("input", () => { allowSubmit = false; checkPlannedDays(); });
+        projectSelect.addEventListener("change", () => { allowSubmit = false; checkPlannedDays(); });
+
+        // Confirm button
+        confirmBtn.addEventListener("click", () => {
+            allowSubmit = true;
+            daysWarning.style.display = "none";
+            form.submit();
+        });
+
+        // Cancel button
+        cancelBtn.addEventListener("click", () => {
+            allowSubmit = false;
+            daysWarning.style.display = "none";
+        });
+
+        // Intercept form submission
+        form.addEventListener("submit", (e) => {
+            if (!checkPlannedDays() && !allowSubmit) {
+                e.preventDefault(); // Stop submission until user confirms
+            }
+        });
+    </script>
 }

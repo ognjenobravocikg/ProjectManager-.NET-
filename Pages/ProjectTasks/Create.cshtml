@@ -17,10 +17,19 @@
         <textarea asp-for="ProjectTask.Description" class="form-control"></textarea>
     </div>
 
-    <div class="form-group">
+    <div class="form-group position-relative">
         <label asp-for="ProjectTask.PlannedHours"></label>
-        <input asp-for="ProjectTask.PlannedHours" class="form-control" />
+        <input asp-for="ProjectTask.PlannedHours" class="form-control" id="plannedHoursInput" />
+        <span asp-validation-for="ProjectTask.PlannedHours" class="text-danger"></span>
+
+        <!-- Inline warning popup -->
+        <div id="hoursWarning" class="alert alert-warning mt-1" style="display:none; font-size: 0.9em;">
+            ⚠️ Planned hours exceed the Work Package planned days.
+            <button type="button" class="btn btn-sm btn-primary ml-2" id="confirmBtn">Confirm</button>
+            <button type="button" class="btn btn-sm btn-secondary ml-1" id="cancelBtn">Cancel</button>
+        </div>
     </div>
+
 
     <div class="form-group">
         <label asp-for="ProjectTask.WorkPackageId">Work Package</label>
@@ -41,4 +50,41 @@
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
+
+    <script>
+        const form = document.querySelector("form");
+        const plannedHoursInput = document.getElementById("plannedHoursInput");
+        const workPackageSelect = document.getElementById("ProjectTask_WorkPackageId");
+        const hoursWarning = document.getElementById("hoursWarning");
+        const confirmBtn = document.getElementById("confirmBtn");
+        const cancelBtn = document.getElementById("cancelBtn");
+
+        let allowSubmit = false;
+
+        function checkPlannedHours() {
+            const hours = parseInt(plannedHoursInput.value);
+            const selectedOption = workPackageSelect.options[workPackageSelect.selectedIndex];
+            const wpPlannedDays = parseInt(selectedOption?.getAttribute("data-planned-days"));
+            const wpPlannedHours = wpPlannedDays * 8;
+
+            if (!isNaN(hours) && !isNaN(wpPlannedHours) && hours > wpPlannedHours) {
+                hoursWarning.style.display = "block";
+                return false;
+            } else {
+                hoursWarning.style.display = "none";
+                return true;
+            }
+        }
+
+        plannedHoursInput.addEventListener("input", () => { allowSubmit = false; checkPlannedHours(); });
+        workPackageSelect.addEventListener("change", () => { allowSubmit = false; checkPlannedHours(); });
+
+        confirmBtn.addEventListener("click", () => { allowSubmit = true; hoursWarning.style.display = "none"; form.submit(); });
+        cancelBtn.addEventListener("click", () => { allowSubmit = false; hoursWarning.style.display = "none"; });
+
+        form.addEventListener("submit", (e) => {
+            if (!checkPlannedHours() && !allowSubmit) e.preventDefault();
+        });
+    </script>
+
 }

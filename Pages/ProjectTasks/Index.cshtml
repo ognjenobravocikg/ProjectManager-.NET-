@@ -18,7 +18,13 @@
             <tr>
                 <td>@t.Name</td>
                 <td>@t.WorkPackage?.Name</td>
-                <td>@t.PlannedHours</td>
+                <td>
+                    @t.PlannedHours
+                    @if (t.WorkPackage != null && t.PlannedHours > t.WorkPackage.PlannedDays * 8)
+                    {
+                        <span class="text-warning" title="⚠️ This task exceeds the Work Package planned days.">&#9888;</span>
+                    }
+                </td>
                 <td class="text-end">
                     <a asp-page="Details" asp-route-id="@t.ProjectTaskId" class="btn btn-sm btn-custom">Details</a>
                     <a asp-page="Edit" asp-route-id="@t.ProjectTaskId" class="btn btn-sm btn-custom">Edit</a>

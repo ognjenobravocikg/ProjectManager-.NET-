@@ -1,16 +1,29 @@
 html {
-  font-size: 14px;
+    font-size: 14px;
+    height: 100%;
+    scroll-behavior: smooth;
 }
 
 body {
     background-color: #f8f9fa;
     font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
+/* Main content area should take available space */
+main {
+    flex: 1 0 auto;
+}
+
+/* Navbar */
 .navbar-brand {
     font-size: 1.5rem;
 }
 
+/* Card styling */
 .card-title {
     color: #0d6efd;
 }
@@ -19,35 +32,23 @@ body {
     color: #6c757d;
 }
 
-
+/* Responsive typography */
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+    html {
+        font-size: 16px;
+    }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+/* Button focus outlines */
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
-html {
-  position: relative;
-  min-height: 100%;
-}
-
-body {
-  margin-bottom: 60px;
-}
-
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
-}
-
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
-}
-
+/* Custom Buttons */
 .btn-custom {
     background-color: #d4cfff;
     color: #fff;
@@ -80,7 +81,10 @@ body {
         color: #fff;
     }
 
-/* Home Page Stuff */
+/* --------------------------------------------------------
+   Home Page Styles
+   -------------------------------------------------------- */
+
 /* Hero section with gradient */
 .hero-section {
     background: linear-gradient(135deg, #4a37ff, #9b8eff);
@@ -105,11 +109,14 @@ body {
     }
 
 /* Card hover effect */
-.card-hover:hover {
-    transform: translateY(-5px);
-    transition: transform 0.3s ease;
-    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.2);
+.card-hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
+
+    .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.2);
+    }
 
 /* Card title color */
 .text-purple {
@@ -131,3 +138,25 @@ body {
         color: #fff;
         transform: translateY(-2px);
     }
+
+/* --------------------------------------------------------
+   Footer
+   -------------------------------------------------------- */
+footer.footer {
+    flex-shrink: 0;
+    background-color: #212529;
+    color: #f8f9fa;
+    padding: 1rem 0;
+    text-align: center;
+    font-size: 0.9rem;
+    letter-spacing: 0.3px;
+}
+
+    footer.footer a {
+        color: #0d6efd;
+        text-decoration: none;
+    }
+
+        footer.footer a:hover {
+            text-decoration: underline;
+        }

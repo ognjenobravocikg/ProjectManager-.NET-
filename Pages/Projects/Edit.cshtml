@@ -23,17 +23,13 @@
     <div class="form-group">
         <label asp-for="Project.PlannedDays"></label>
         <input asp-for="Project.PlannedDays" class="form-control" />
+        <span asp-validation-for="Project.PlannedDays" class="text-danger"></span>
     </div>
 
-    <div class="form-row">
-        <div class="form-group col-md-6">
-            <label asp-for="Project.StartDate"></label>
-            <input asp-for="Project.StartDate" class="form-control" type="date" />
-        </div>
-        <div class="form-group col-md-6">
-            <label asp-for="Project.EndDate"></label>
-            <input asp-for="Project.EndDate" class="form-control" type="date" />
-        </div>
+    <div class="form-group">
+        <label asp-for="Project.StartDate"></label>
+        <input asp-for="Project.StartDate" class="form-control" type="date" />
+        <span asp-validation-for="Project.StartDate" class="text-danger"></span>
     </div>
 
     <div class="pt-2">
@@ -41,7 +37,6 @@
         <a asp-page="Index" class="btn btn-custom">Cancel</a>
     </div>
 </form>
-          
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

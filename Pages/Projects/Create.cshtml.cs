@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using si_project.Data;
 using si_project.Models;
+using System;
 using System.Threading.Tasks;
 
 namespace si_project.Pages.Projects
@@ -14,11 +15,19 @@ namespace si_project.Pages.Projects
         [BindProperty]
         public Project Project { get; set; } = new Project();
 
-        public void OnGet() { }
+        public void OnGet()
+        {
+            // Set default StartDate to today
+            Project.StartDate = DateTime.Today;
+        }
 
         public async Task<IActionResult> OnPostAsync()
         {
-            if (!ModelState.IsValid) return Page();
+            if (!ModelState.IsValid)
+                return Page();
+
+            // Calculate EndDate based on StartDate + PlannedDays
+            Project.EndDate = Project.StartDate.AddDays(Project.PlannedDays);
 
             _context.Projects.Add(Project);
             await _context.SaveChangesAsync();

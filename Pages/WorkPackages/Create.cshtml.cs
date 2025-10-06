@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -17,46 +18,36 @@ namespace si_project.Pages.WorkPackages
         [BindProperty]
         public WorkPackage WorkPackage { get; set; } = new WorkPackage();
 
+        // Dropdown with just the project id and name for binding
         public SelectList ProjectList { get; set; } = default!;
+
+        // List with planned days for JS
+        public List<Project> ProjectData { get; set; } = new List<Project>();
 
         public void OnGet()
         {
-            // Load projects for dropdown
-            ProjectList = new SelectList(_context.Projects.AsNoTracking().ToList(), "ProjectId", "Name");
+            LoadProjects();
         }
 
         public async Task<IActionResult> OnPostAsync()
         {
-            Console.WriteLine("🚀 OnPostAsync called");
-
-            // Reload the project dropdown if page is redisplayed
-            ProjectList = new SelectList(_context.Projects.AsNoTracking().ToList(), "ProjectId", "Name");
+            LoadProjects();
 
             if (!ModelState.IsValid)
-            {
-                Console.WriteLine("❌ Model state invalid");
-
-                foreach (var key in ModelState.Keys)
-                {
-                    var state = ModelState[key];
-                    foreach (var error in state.Errors)
-                    {
-                        Console.WriteLine($"Validation error on {key}: {error.ErrorMessage}");
-                    }
-                }
-
                 return Page();
-            }
 
-            // Attach the Project navigation property manually
             WorkPackage.Project = await _context.Projects.FindAsync(WorkPackage.ProjectId);
 
             _context.WorkPackages.Add(WorkPackage);
             await _context.SaveChangesAsync();
 
-            Console.WriteLine($"💾 WorkPackage saved: {WorkPackage.Name}, ProjectId: {WorkPackage.ProjectId}");
-
             return RedirectToPage("Index");
+        }
+
+        private void LoadProjects()
+        {
+            ProjectData = _context.Projects.AsNoTracking().ToList();
+            ProjectList = new SelectList(ProjectData, "ProjectId", "Name");
         }
     }
 }

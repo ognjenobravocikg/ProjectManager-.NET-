@@ -54,7 +54,6 @@ namespace si_project.Pages.Assignments
             assignmentInDb.ProjectId = Assignment.ProjectId;
             assignmentInDb.WorkPackageId = Assignment.WorkPackageId;
             assignmentInDb.AssignedHours = Assignment.AssignedHours;
-            assignmentInDb.Month = Assignment.Month;
             assignmentInDb.Status = Assignment.Status;
 
             await _context.SaveChangesAsync();

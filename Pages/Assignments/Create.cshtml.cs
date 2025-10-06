@@ -24,47 +24,52 @@ namespace si_project.Pages.Assignments
 
         public IActionResult OnGet()
         {
-            Console.WriteLine("OnGet called - loading dropdowns");
             LoadDropdowns();
             return Page();
         }
 
+        // ✅ Called via AJAX from JS when project is selected
         public JsonResult OnGetWorkPackages(int projectId)
         {
             var workPackages = _context.WorkPackages
                 .Where(w => w.ProjectId == projectId)
-                .Select(w => new { id = w.WorkPackageId, text = w.Name }) // Use explicit names for JS
+                .Select(w => new
+                {
+                    id = w.WorkPackageId,
+                    text = w.Name,
+                    plannedDays = w.PlannedDays
+                })
                 .ToList();
 
             return new JsonResult(workPackages);
         }
 
-
         public async Task<IActionResult> OnPostAsync()
         {
-            Console.WriteLine("OnPostAsync called");
-
             if (!ModelState.IsValid)
             {
-                Console.WriteLine("ModelState is invalid:");
-                foreach (var key in ModelState.Keys)
-                {
-                    var errors = ModelState[key].Errors;
-                    if (errors.Count > 0)
-                        Console.WriteLine($"{key}: {string.Join(", ", errors.Select(e => e.ErrorMessage))}");
-                }
-
-                // Reload dropdowns with the currently selected project
+                // Reload dropdowns if validation fails
                 LoadDropdowns(Assignment.ProjectId);
                 return Page();
             }
 
-            Console.WriteLine($"Adding Assignment: EmployeeId={Assignment.EmployeeId}, ProjectId={Assignment.ProjectId}, WorkPackageId={Assignment.WorkPackageId}, Hours={Assignment.AssignedHours}, Month={Assignment.Month}, Status={Assignment.Status}");
+            // ✅ Server-side validation to prevent giving fewer than planned hours
+            var wp = await _context.WorkPackages.FindAsync(Assignment.WorkPackageId);
+            if (wp != null)
+            {
+                var minHours = wp.PlannedDays * 8;
+                if (Assignment.AssignedHours < minHours)
+                {
+                    ModelState.AddModelError("Assignment.AssignedHours",
+                        $"Assigned hours ({Assignment.AssignedHours}) cannot be less than Work Package requirement ({minHours} hours).");
+
+                    LoadDropdowns(Assignment.ProjectId);
+                    return Page();
+                }
+            }
 
             _context.Assignments.Add(Assignment);
             await _context.SaveChangesAsync();
-
-            Console.WriteLine("Assignment saved successfully, redirecting to Index");
             return RedirectToPage("Index");
         }
 
@@ -72,20 +77,16 @@ namespace si_project.Pages.Assignments
         {
             var employees = _context.Employees.ToList();
             var projects = _context.Projects.ToList();
-
             var projectId = selectedProjectId ?? projects.FirstOrDefault()?.ProjectId;
 
             var workPackages = _context.WorkPackages
                 .Where(w => w.ProjectId == projectId)
-                .Select(w => new { w.WorkPackageId, w.Name })  // Ensure Name is selected
+                .Select(w => new { w.WorkPackageId, w.Name })
                 .ToList();
 
-            EmployeeList = new SelectList(employees, "EmployeeId", "FullName", employees.FirstOrDefault()?.EmployeeId);
+            EmployeeList = new SelectList(employees, "EmployeeId", "FullName");
             ProjectList = new SelectList(projects, "ProjectId", "Name", projectId);
-            WorkPackageList = new SelectList(workPackages, "WorkPackageId", "Name", workPackages.FirstOrDefault()?.WorkPackageId);
-
-            Console.WriteLine($"Dropdowns loaded: Employees={employees.Count}, Projects={projects.Count}, WorkPackages={workPackages.Count}");
+            WorkPackageList = new SelectList(workPackages, "WorkPackageId", "Name");
         }
-
     }
 }

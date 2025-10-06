@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using si_project.Data;
 using si_project.Models;
+using System;
 using System.Threading.Tasks;
 
 namespace si_project.Pages.Projects
@@ -25,6 +26,12 @@ namespace si_project.Pages.Projects
         public async Task<IActionResult> OnPostAsync()
         {
             if (!ModelState.IsValid) return Page();
+
+            // Recalculate EndDate automatically
+            if (Project.StartDate != null)
+            {
+                Project.EndDate = Project.StartDate.AddDays(Project.PlannedDays);
+            }
 
             _context.Attach(Project).State = EntityState.Modified;
 

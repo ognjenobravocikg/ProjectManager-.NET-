@@ -24,10 +24,19 @@
     <tbody>
         @foreach (var wp in Model.WorkPackages)
         {
+            var hasTimeIssue = wp.Project != null && wp.PlannedDays > wp.Project.PlannedDays;
             <tr>
                 <td>@wp.Name</td>
                 <td>@wp.Project?.Name</td>
-                <td>@wp.PlannedDays</td>
+                <td>
+                    @wp.PlannedDays
+                    @if (hasTimeIssue)
+                    {
+                        <span class="text-warning" title="⚠️ This work package exceeds the expected time of the project.">
+                            &#9888;
+                        </span>
+                    }
+                </td>
                 <td class="text-end">
                     <a asp-page="Details" asp-route-id="@wp.WorkPackageId" class="btn btn-sm btn-custom">Details</a>
                     <a asp-page="Edit" asp-route-id="@wp.WorkPackageId" class="btn btn-sm btn-custom">Edit</a>

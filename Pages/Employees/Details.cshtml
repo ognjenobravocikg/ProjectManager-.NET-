@@ -1,0 +1,104 @@
+﻿@page "{id:int}"
+@model si_project.Pages.Employees.DetailsModel
+
+@{
+    ViewData["Title"] = "Employee Details";
+}
+
+<div class="pt-4 pb-2">
+    <h1>@Model.Employee.FullName</h1>
+</div>
+
+<div class="card mb-4 p-3 shadow-sm">
+    <h5>Basic Information</h5>
+    <p><strong>Position:</strong> @Model.Employee.Position</p>
+    <p><strong>Email:</strong> @Model.Employee.Email</p>
+</div>
+
+@if (!Model.Assignments.Any())
+{
+    <p>No assignments found for this employee.</p>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card mb-3 shadow-sm">
+                <div class="card-header bg-light"><strong>🕓 Planned</strong></div>
+                <div class="card-body">
+                    @if (Model.PlannedAssignments.Any())
+                    {
+                        <ul class="list-group list-group-flush">
+                            @foreach (var a in Model.PlannedAssignments)
+                            {
+                                <li class="list-group-item">
+                                    <strong>@a.Project?.Name</strong> – @a.WorkPackage?.Name
+                                    <br />
+                                    <small>@a.AssignedHours hrs </small>
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-0">No planned tasks.</p>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mb-3 shadow-sm">
+                <div class="card-header bg-light"><strong>⚙️ In Progress</strong></div>
+                <div class="card-body">
+                    @if (Model.InProgressAssignments.Any())
+                    {
+                        <ul class="list-group list-group-flush">
+                            @foreach (var a in Model.InProgressAssignments)
+                            {
+                                <li class="list-group-item">
+                                    <strong>@a.Project?.Name</strong> – @a.WorkPackage?.Name
+                                    <br />
+                                    <small>@a.AssignedHours hrs </small>
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-0">No tasks in progress.</p>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mb-3 shadow-sm">
+                <div class="card-header bg-light"><strong>✅ Completed</strong></div>
+                <div class="card-body">
+                    @if (Model.DoneAssignments.Any())
+                    {
+                        <ul class="list-group list-group-flush">
+                            @foreach (var a in Model.DoneAssignments)
+                            {
+                                <li class="list-group-item">
+                                    <strong>@a.Project?.Name</strong> – @a.WorkPackage?.Name
+                                    <br />
+                                    <small>@a.AssignedHours hrs</small>
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-0">No completed tasks.</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="pt-2">
+    <a asp-page="Index" class="btn btn-custom">Back to Employees</a>
+</div>

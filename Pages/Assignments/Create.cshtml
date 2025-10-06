@@ -27,16 +27,15 @@
         <span asp-validation-for="Assignment.WorkPackageId" class="text-danger"></span>
     </div>
 
-    <div class="form-group">
+    <div class="form-group position-relative">
         <label asp-for="Assignment.AssignedHours"></label>
-        <input asp-for="Assignment.AssignedHours" class="form-control" />
+        <input asp-for="Assignment.AssignedHours" class="form-control" id="assignedHoursInput" />
         <span asp-validation-for="Assignment.AssignedHours" class="text-danger"></span>
-    </div>
 
-    <div class="form-group">
-        <label asp-for="Assignment.Month"></label>
-        <input asp-for="Assignment.Month" class="form-control" placeholder="YYYY-MM" />
-        <span asp-validation-for="Assignment.Month" class="text-danger"></span>
+        <!-- Warning if assigned hours are below work package minimum -->
+        <div id="hoursWarning" class="alert alert-warning mt-1" style="display:none; font-size:0.9em;">
+            ⚠️ Assigned hours cannot be less than the Work Package planned time.
+        </div>
     </div>
 
     <div class="form-group">
@@ -49,7 +48,7 @@
         <span asp-validation-for="Assignment.Status" class="text-danger"></span>
     </div>
 
-    <div class="tp-2">
+    <div class="pt-2">
         <button type="submit" class="btn btn-custom">Create</button>
         <a asp-page="Index" class="btn btn-custom">Cancel</a>
     </div>
@@ -89,4 +88,38 @@
             });
         });
     </script>
+
+    <script>
+        $(document).ready(function () {
+            const assignedHoursInput = $('#assignedHoursInput');
+            const workPackageSelect = $('#Assignment_WorkPackageId');
+            const hoursWarning = $('#hoursWarning');
+
+            function checkAssignedHours() {
+                const selectedOption = workPackageSelect.find('option:selected');
+                const wpPlannedDays = parseInt(selectedOption.data('planned-days'));
+                const wpMinHours = wpPlannedDays * 8; // 1 day = 8 hours
+                const assignedHours = parseInt(assignedHoursInput.val());
+
+                if (!isNaN(assignedHours) && !isNaN(wpMinHours) && assignedHours < wpMinHours) {
+                    hoursWarning.show();
+                    return false;
+                } else {
+                    hoursWarning.hide();
+                    return true;
+                }
+            }
+
+            assignedHoursInput.on('input', checkAssignedHours);
+            workPackageSelect.on('change', checkAssignedHours);
+
+            $('#createAssignmentForm').on('submit', function (e) {
+                if (!checkAssignedHours()) {
+                    e.preventDefault();
+                    alert('Assigned hours cannot be less than the Work Package planned hours.');
+                }
+            });
+        });
+    </script>
+
 }

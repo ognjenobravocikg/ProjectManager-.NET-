@@ -28,11 +28,6 @@ namespace si_project.Models
         public int AssignedHours { get; set; }
 
         [Required]
-        [StringLength(7)]
-        [RegularExpression(@"^\d{4}-\d{2}$", ErrorMessage = "Month must be in format YYYY-MM")]
-        public string Month { get; set; } = string.Empty;
-
-        [Required]
         [StringLength(20)]
         public string Status { get; set; } = "Planned";
 

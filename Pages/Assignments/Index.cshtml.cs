@@ -45,18 +45,17 @@ namespace si_project.Pages.Assignments
                 .ToListAsync();
 
             var csvBuilder = new System.Text.StringBuilder();
-            csvBuilder.AppendLine("Employee,Project,Work Package,Month,Hours,Status");
+            csvBuilder.AppendLine("Employee,Project,Work Package,Hours,Status");
 
             foreach (var a in assignments)
             {
                 var employeeName = $"{a.Employee?.FirstName} {a.Employee?.LastName}".Trim();
                 var projectName = a.Project?.Name ?? "";
                 var wpName = a.WorkPackage?.Name ?? "";
-                var month = a.Month ?? "";
                 var hours = a.AssignedHours.ToString();
                 var status = a.Status?.ToString() ?? "";
 
-                csvBuilder.AppendLine($"{employeeName},{projectName},{wpName},{month},{hours},{status}");
+                csvBuilder.AppendLine($"{employeeName},{projectName},{wpName},{hours},{status}");
             }
 
             var bytes = System.Text.Encoding.UTF8.GetBytes(csvBuilder.ToString());

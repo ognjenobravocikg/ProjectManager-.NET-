@@ -25,13 +25,15 @@ namespace si_project.Pages.ProjectTasks
             var workPackages = await _context.WorkPackages
                 .Include(w => w.Project)
                 .Select(w => new
-                {
-                    w.WorkPackageId,
-                    DisplayName = w.Name + " (" + w.Project.Name + ")"
-                })
-                .ToListAsync();
+            {
+              w.WorkPackageId,
+              DisplayName = w.Name + " (" + w.Project.Name + ")",
+              w.PlannedDays
+            })
+            .ToListAsync();
 
             WorkPackageList = new SelectList(workPackages, "WorkPackageId", "DisplayName");
+
         }
 
         public async Task<IActionResult> OnPostAsync()
